@@ -3,7 +3,11 @@ import BookingPage from './components/BookingPage'
 import RideSelectionPage from './components/RideSelectionPage'
 import RideCompletePage from './components/RideCompletePage'
 import LiveTrackingPage from './components/LiveTrackingPage'
-
+import BecomeRiderPage from './components/BecomeRiderPage'
+import UploadLicensePage from './components/UploadLicensePage'
+import IdentityVerificationPage from './components/IdentityVerificationPage'
+import VehicleInfoPage from './components/VehicleInfoPage'
+import ReviewSubmitPage from './components/ReviewSubmitPage'
 function ScreenContainer({ children, dark = false }) {
   return (
     <article className="w-full overflow-hidden rounded-[28px] border border-[#E5E7EB] bg-white shadow-xl">
@@ -38,20 +42,20 @@ function ScreenContainer({ children, dark = false }) {
 
 function App() {
   const [activeScreen, setActiveScreen] = useState(0)
-  const nextScreen = () => setActiveScreen((prev) => (prev + 1) % 4)
+  const nextScreen = () => setActiveScreen((prev) => (prev + 1) % 9)
   const isBookingScreen = activeScreen === 0
 
   const renderActiveScreen = () => {
-    if (activeScreen === 0) {
-      return <BookingPage onQuickBook={nextScreen} />
-    }
-    if (activeScreen === 1) {
-      return <RideSelectionPage onConfirmRide={nextScreen} />
-    }
-    if (activeScreen === 2) {
-      return <LiveTrackingPage onSafetyOrSOS={nextScreen} />
-    }
-    return <RideCompletePage onPayComplete={() => setActiveScreen(0)} />
+    if (activeScreen === 0) return <BookingPage onQuickBook={nextScreen} />
+    if (activeScreen === 1) return <RideSelectionPage onConfirmRide={nextScreen} />
+    if (activeScreen === 2) return <LiveTrackingPage onSafetyOrSOS={nextScreen} />
+    if (activeScreen === 3) return <RideCompletePage onPayComplete={nextScreen} />
+    if (activeScreen === 4) return <BecomeRiderPage onNext={nextScreen} />
+    if (activeScreen === 5) return <UploadLicensePage onNext={nextScreen} />
+    if (activeScreen === 6) return <IdentityVerificationPage onNext={nextScreen} />
+    if (activeScreen === 7) return <VehicleInfoPage onNext={nextScreen} />
+    if (activeScreen === 8) return <ReviewSubmitPage onNext={() => setActiveScreen(0)} />
+    return null
   }
 
   return (
